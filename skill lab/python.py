@@ -148,10 +148,58 @@ print(rev)'''
     print()'''
 
 
-for i in range(1, 6):
+'''for i in range(1, 6):
     for j in range(1, 6):
         if i == j:
             print("1", end=" ")
         else:
             print("@", end=" ")
-    print()
+    print()'''
+
+
+'''def convert(s, out):
+    out = ""
+    for i in s:
+        if 'a' <= i <= 'z':
+            out += chr(ord(i) - 32)
+        else:
+            out += i
+    return out
+print(convert(input('Enter string: '),''))'''
+
+
+'''def convert():
+    s = input("Enter string: ")
+    out = ""
+    for i in s:
+        if 'a' <= i <= 'z':
+            out += chr(ord(i) - 32)
+        else:
+            out += i
+    return out
+print(convert())'''
+
+
+'''class college:
+   cname = 'GCEM'
+   cloc = 'HOODI BANGALORE'
+s1 = college()
+print(s1.cname, s1.cloc)'''
+
+
+'''class college:
+    def __init__(self, name,phn,usn):
+        self.name = name
+        self.phn = phn
+        self.usn = usn
+    def display(self):
+        print(self.name, self.phn, self.usn)
+s1 = college('Manju', 9880187106, '1GD25CS076')
+s2 = college('Ravi', 9876543210, '1GD25CS077')
+s1.display()
+s2.display()'''
+
+
+
+
+        
