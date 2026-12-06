@@ -1,0 +1,142 @@
+{
+	"name": "vscode-html-css",
+	"displayName": "HTML CSS Support",
+	"description": "CSS Intellisense for HTML",
+	"version": "2.1.0",
+	"license": "MIT",
+	"publisher": "ecmel",
+	"author": {
+		"name": "Ecmel Ercan",
+		"url": "https://ecmel.dev/"
+	},
+	"sponsor": {
+		"url": "https://github.com/sponsors/ecmel"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/ecmel/vscode-html-css.git"
+	},
+	"bugs": "https://github.com/ecmel/vscode-html-css/issues",
+	"homepage": "https://github.com/ecmel/vscode-html-css",
+	"categories": [
+		"Programming Languages"
+	],
+	"keywords": [
+		"css",
+		"html",
+		"twig",
+		"blade",
+		"django",
+		"nunjucks",
+		"mustache",
+		"angular",
+		"react",
+		"vue",
+		"ejs",
+		"lit",
+		"lit-html",
+		"bootstrap",
+		"template",
+		"javascript",
+		"typescript",
+		"maud",
+		"rust",
+		"multi-root ready"
+	],
+	"activationEvents": [
+		"onStartupFinished"
+	],
+	"contributes": {
+		"configuration": {
+			"title": "CSS Settings",
+			"properties": {
+				"css.enabledLanguages": {
+					"type": "array",
+					"scope": "application",
+					"description": "List of languages which suggestions are desired.",
+					"default": [
+						"html"
+					]
+				},
+				"css.styleSheets": {
+					"type": "array",
+					"scope": "resource",
+					"description": "List of local or remote style sheets for suggestions.",
+					"default": []
+				},
+				"css.autoValidation": {
+					"type": "string",
+					"scope": "resource",
+					"description": "When to validate class selectors.",
+					"default": "Never",
+					"enum": [
+						"Never",
+						"Save",
+						"Always"
+					]
+				}
+			}
+		},
+		"commands": [
+			{
+				"command": "vscode-html-css.validate",
+				"title": "CSS: Validate class selectors"
+			},
+			{
+				"command": "vscode-html-css.clear",
+				"title": "CSS: Clear style sheets cache"
+			}
+		]
+	},
+	"capabilities": {
+		"untrustedWorkspaces": {
+			"supported": false
+		},
+		"virtualWorkspaces": true
+	},
+	"main": "./dist/extension.js",
+	"icon": "icon.png",
+	"scripts": {
+		"clean": "git clean -Xdf",
+		"prereset": "npm run clean",
+		"reset": "npm install",
+		"format": "prettier --ignore-path .gitignore -w --list-different .",
+		"compile": "vite build --mode development",
+		"watch": "vite build --mode development --watch",
+		"package": "vite build",
+		"check-types": "tsc --noEmit",
+		"compile-tests": "tsc -p tsconfig.test.json",
+		"pretest": "npm run package && npm run compile-tests",
+		"test": "node ./out/test/runTest.js",
+		"coverage": "npm run compile && npm run compile-tests && c8 -n dist/extension.js -n out/src node ./out/test/runTest.js",
+		"update": "npx npm-check-updates --target minor -u -x @types/vscode",
+		"vscode:prepublish": "npm run package",
+		"vsix": "vsce package",
+		"publish": "vsce publish"
+	},
+	"engines": {
+		"vscode": "^1.103.0"
+	},
+	"devDependencies": {
+		"@types/line-column": "1.0.2",
+		"@types/mocha": "10.0.10",
+		"@types/node": "22.20.5",
+		"@types/sinon": "22.0.2",
+		"@types/vscode": "1.103.0",
+		"@vscode/test-electron": "3.1.0",
+		"@vscode/vsce": "4.1.1",
+		"c8": "12.0.0",
+		"fast-glob": "3.3.3",
+		"line-column": "1.0.2",
+		"mocha": "12.0.3",
+		"prettier": "3.10.1",
+		"sinon": "22.1.0",
+		"typescript": "7.0.2",
+		"vite": "8.3.8"
+	},
+	"__metadata": {
+		"installedTimestamp": 1795492498948,
+		"targetPlatform": "undefined",
+		"size": 30061
+	}
+}
